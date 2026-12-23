@@ -106,6 +106,9 @@ async def stream_chat(
                 if not choices:
                     continue
                 delta = choices[0].get("delta") or {}
+                reasoning = delta.get("reasoning_content")
+                if reasoning:
+                    yield ("reasoning", reasoning)
                 if delta.get("content"):
                     yield ("content", delta["content"])
 

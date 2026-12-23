@@ -70,8 +70,9 @@ async def chat(payload: ChatRequest, request: Request, user: User = Depends(get_
                 if await request.is_disconnected():
                     break
                 if kind == "reasoning":
-                    reasoning_parts.append(delta)
-                    yield sse("reasoning", {"delta": delta})
+                    if payload.thinking:
+                        reasoning_parts.append(delta)
+                        yield sse("reasoning", {"delta": delta})
                 else:
                     content_parts.append(delta)
                     yield sse("content", {"delta": delta})
