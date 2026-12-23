@@ -67,13 +67,7 @@ export default function MessageItem({ message, streaming }: Props) {
         <div className="assistant-content">
           {message.content ? (
             <MarkdownRenderer content={message.content} />
-          ) : streaming && !hasReasoning ? (
-            <div className="typing">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-          ) : streaming && hasReasoning ? (
+          ) : streaming ? (
             <div className="typing">
               <span></span>
               <span></span>

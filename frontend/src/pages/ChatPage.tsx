@@ -269,7 +269,7 @@ export default function ChatPage() {
         onLogout={logout}
       />
       <main className="chat-main">
-        <MessageList messages={messages} streaming={streaming} username={user?.username} />
+        <MessageList messages={messages} streaming={streaming} username={user?.username} conversationId={currentId} />
         <div className="composer-wrap">
           {error && (
             <div className="error-banner">

@@ -6,9 +6,10 @@ interface Props {
   messages: Message[]
   streaming: boolean
   username?: string
+  conversationId?: number | null
 }
 
-export default function MessageList({ messages, streaming, username }: Props) {
+export default function MessageList({ messages, streaming, username, conversationId }: Props) {
   const scrollRef = useRef<HTMLDivElement | null>(null)
   const stickRef = useRef(true)
 
@@ -30,7 +31,7 @@ export default function MessageList({ messages, streaming, username }: Props) {
     const el = scrollRef.current
     if (el) el.scrollTop = el.scrollHeight
     // jump to the bottom when switching conversations
-  }, [messages.length === 0])
+  }, [conversationId])
 
   return (
     <div className="messages-scroll" ref={scrollRef} onScroll={handleScroll}>
