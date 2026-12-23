@@ -6,6 +6,7 @@ from ..database import get_db
 from ..deps import get_current_user
 from ..models import Conversation, Message, User, now
 from ..schemas import ConversationCreate, ConversationOut, ConversationUpdate, MessageOut
+from ..services.llm import get_model
 
 router = APIRouter(prefix="/api/conversations", tags=["conversations"])
 
@@ -54,10 +55,18 @@ def rename_conversation(
     db: Session = Depends(get_db),
 ):
     conv = get_owned_conversation(conversation_id, user, db)
-    title = payload.title.strip()
-    if not title:
-        raise HTTPException(status_code=400, detail="标题不能为空")
-    conv.title = title[:100]
+    if payload.title is not None:
+        title = payload.title.strip()
+        if not title:
+            raise HTTPException(status_code=400, detail="标题不能为空")
+        conv.title = title[:100]
+    if payload.model is not None:
+        model_cfg = get_model(payload.model)
+        if model_cfg is None or model_cfg["id"] != payload.model:
+            raise HTTPException(status_code=400, detail="不支持的模型")
+        conv.model = payload.model
+    if payload.title is None and payload.model is None:
+        raise HTTPException(status_code=400, detail="没有需要更新的字段")
     db.commit()
     db.refresh(conv)
     return conv

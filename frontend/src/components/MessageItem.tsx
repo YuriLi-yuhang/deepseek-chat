@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Message } from '../api/types'
+import MarkdownRenderer from './MarkdownRenderer'
 
 interface Props {
   message: Message
@@ -65,7 +66,7 @@ export default function MessageItem({ message, streaming }: Props) {
 
         <div className="assistant-content">
           {message.content ? (
-            <div className="plain-content">{message.content}</div>
+            <MarkdownRenderer content={message.content} />
           ) : streaming && !hasReasoning ? (
             <div className="typing">
               <span></span>

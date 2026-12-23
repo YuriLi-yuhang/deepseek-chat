@@ -132,8 +132,19 @@ export default function ChatPage() {
     }
   }
 
-  const changeModel = (value: string) => {
+  const changeModel = async (value: string) => {
     setModel(value)
+    if (currentId != null) {
+      try {
+        const updated = await api<Conversation>(`/api/conversations/${currentId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ model: value }),
+        })
+        setConversations((prev) => prev.map((c) => (c.id === currentId ? updated : c)))
+      } catch (err: any) {
+        setError(err?.message || '切换模型失败')
+      }
+    }
   }
 
   const send = async (text: string) => {
