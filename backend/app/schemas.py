@@ -32,7 +32,8 @@ class ConversationCreate(BaseModel):
 
 
 class ConversationUpdate(BaseModel):
-    title: str = Field(min_length=1, max_length=100)
+    title: Optional[str] = Field(None, min_length=1, max_length=100)
+    model: Optional[str] = None
 
 
 class ConversationOut(BaseModel):
