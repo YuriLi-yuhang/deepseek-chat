@@ -39,4 +39,15 @@ remote: - Changes must be made through a pull request.
 | `feature/frontend` | React 前端与联调 | 合并到 dev |
 | `feature/markdown-model` | Markdown 渲染与模型切换 | 合并到 dev |
 | `feature/docker` | Docker Compose 部署 | 合并到 dev |
-| `dev -> main` | Pull Request 合并 | 待执行 |
+| `feature/ui-polish` | 切换会话滚动重置、打字指示简化 | 合并到 dev |
+| `feature/docs-final` | 更新 gitflow 执行记录 | 合并到 dev |
+| `dev -> main` | Pull Request 合并 | 通过 GitHub PR（`dev` → `main`）合并 |
+
+## 4. 远程仓库
+
+<https://github.com/YuriLi-yuhang/deepseek-chat>
+
+## 5. 约束
+
+- Agent 规则见仓库根目录 `AGENTS.md`
+- 每次合并均使用 `git merge --no-ff` 保留分支拓扑，提交信息注明任务类型
